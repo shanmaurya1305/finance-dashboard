@@ -1,0 +1,40 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply text-slate-800 font-sans antialiased transition-colors duration-300;
+    background: linear-gradient(to bottom right, #F8FAFF, #EEF2F7);
+    min-height: 100vh;
+  }
+  
+  .dark body {
+    @apply text-slate-100;
+    background: linear-gradient(to bottom right, #0B1220, #111827);
+  }
+}
+
+@layer utilities {
+  @keyframes float {
+    0% { transform: translate(0px, 0px) scale(1); }
+    33% { transform: translate(30px, -50px) scale(1.1); }
+    66% { transform: translate(-20px, 20px) scale(0.9); }
+    100% { transform: translate(0px, 0px) scale(1); }
+  }
+
+  .animate-float {
+    animation: float 20s infinite ease-in-out;
+  }
+  
+  .animate-float-delayed {
+    animation: float 25s infinite ease-in-out reverse;
+  }
+  .glass {
+    @apply bg-card-light/90 backdrop-blur-md border border-slate-200/50 shadow-xl transition-colors duration-300;
+  }
+  
+  .dark .glass {
+    @apply bg-card-dark/80 border border-slate-700/50 shadow-black/20;
+  }
+}
